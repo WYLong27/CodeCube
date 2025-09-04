@@ -1,0 +1,226 @@
+/* CodeCube 主题样式 */
+
+:root {
+  /* 主色调 */
+  --codecube-primary: #3b82f6;
+  --codecube-secondary: #8b5cf6;
+  --codecube-accent: #10b981;
+  --codecube-info: #06b6d4;
+
+  /* 渐变色 */
+  --codecube-gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+  --codecube-gradient-secondary: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  --codecube-gradient-accent: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+
+  /* 背景色 */
+  --codecube-bg-primary: #f8fafc;
+  --codecube-bg-secondary: #f1f5f9;
+  --codecube-bg-tertiary: #e2e8f0;
+
+  /* 文字色 */
+  --codecube-text-primary: #1e293b;
+  --codecube-text-secondary: #475569;
+  --codecube-text-tertiary: #64748b;
+
+  /* 阴影 */
+  --codecube-shadow-sm: 0 4px 12px rgba(59, 130, 246, 0.1);
+  --codecube-shadow-md: 0 8px 25px rgba(59, 130, 246, 0.15);
+  --codecube-shadow-lg: 0 20px 60px rgba(59, 130, 246, 0.2);
+  --codecube-shadow-xl: 0 25px 80px rgba(59, 130, 246, 0.25);
+
+  /* 边框半径 */
+  --codecube-radius-sm: 8px;
+  --codecube-radius-md: 12px;
+  --codecube-radius-lg: 16px;
+  --codecube-radius-xl: 20px;
+  --codecube-radius-full: 50%;
+
+  /* 动画 */
+  --codecube-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --codecube-transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --codecube-transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 立方体动画关键帧 */
+@keyframes codecube-rotate {
+  0%,
+  100% {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+  25% {
+    transform: rotateY(90deg) rotateX(0deg);
+  }
+  50% {
+    transform: rotateY(90deg) rotateX(90deg);
+  }
+  75% {
+    transform: rotateY(0deg) rotateX(90deg);
+  }
+}
+
+@keyframes codecube-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes codecube-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes codecube-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 通用立方体样式 */
+.codecube-cube {
+  background: var(--codecube-gradient-primary);
+  border-radius: var(--codecube-radius-sm);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: codecube-rotate 6s ease-in-out infinite;
+}
+
+.codecube-cube::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+}
+
+.codecube-cube::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40%;
+  height: 40%;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+
+/* 通用按钮样式 */
+.codecube-btn {
+  background: var(--codecube-gradient-primary);
+  border: none;
+  border-radius: var(--codecube-radius-lg);
+  color: white;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: var(--codecube-transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--codecube-shadow-md);
+}
+
+.codecube-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.codecube-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--codecube-shadow-lg);
+}
+
+.codecube-btn:hover::before {
+  left: 100%;
+}
+
+/* 通用卡片样式 */
+.codecube-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: var(--codecube-radius-lg);
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  box-shadow: var(--codecube-shadow-sm);
+  transition: var(--codecube-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.codecube-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--codecube-gradient-primary);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.codecube-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--codecube-shadow-md);
+}
+
+.codecube-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* 通用输入框样式 */
+.codecube-input {
+  border: 2px solid transparent;
+  border-radius: var(--codecube-radius-xl);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--codecube-shadow-sm);
+  transition: var(--codecube-transition);
+  position: relative;
+}
+
+.codecube-input::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--codecube-gradient-primary);
+  border-radius: calc(var(--codecube-radius-xl) + 2px);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.codecube-input:focus {
+  background: rgba(255, 255, 255, 1);
+  box-shadow: var(--codecube-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.codecube-input:focus::before {
+  opacity: 1;
+}

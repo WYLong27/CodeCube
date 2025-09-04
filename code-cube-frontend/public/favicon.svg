@@ -1,0 +1,82 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 立方体渐变 -->
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:0.9" />
+      <stop offset="50%" style="stop-color:#7c3aed;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:0.9" />
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#6d28d9;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 3D立方体 - 更大尺寸 -->
+  <g transform="translate(16,16)">
+    <!-- 顶面 -->
+    <path d="M0,-10 L10,-5 L0,0 L-10,-5 Z" 
+          fill="url(#topFace)" 
+          stroke="rgba(255,255,255,0.6)" 
+          stroke-width="0.8"/>
+    
+    <!-- 左面 -->
+    <path d="M-10,-5 L0,0 L0,10 L-10,5 Z" 
+          fill="url(#leftFace)" 
+          stroke="rgba(255,255,255,0.4)" 
+          stroke-width="0.8"/>
+    
+    <!-- 右面 -->
+    <path d="M0,0 L10,-5 L10,5 L0,10 Z" 
+          fill="url(#rightFace)" 
+          stroke="rgba(255,255,255,0.3)" 
+          stroke-width="0.8"/>
+    
+    <!-- 代码符号 - 顶面 -->
+    <text x="0" y="-3" text-anchor="middle" 
+          fill="white" 
+          font-family="'Fira Code', 'Monaco', 'Consolas', monospace" 
+          font-size="6" 
+          font-weight="bold" 
+          opacity="0.95"
+          text-shadow="0 0 3px rgba(0,0,0,0.5)">&lt;/&gt;</text>
+    
+    <!-- 代码符号 - 左面 -->
+    <text x="-5" y="3" text-anchor="middle" 
+          fill="white" 
+          font-family="'Fira Code', 'Monaco', 'Consolas', monospace" 
+          font-size="5" 
+          font-weight="bold" 
+          opacity="0.9"
+          text-shadow="0 0 2px rgba(0,0,0,0.5)">C</text>
+    
+    <!-- 代码符号 - 右面 -->
+    <text x="5" y="3" text-anchor="middle" 
+          fill="white" 
+          font-family="'Fira Code', 'Monaco', 'Consolas', monospace" 
+          font-size="5" 
+          font-weight="bold" 
+          opacity="0.85"
+          text-shadow="0 0 2px rgba(0,0,0,0.5)">C</text>
+    
+    <!-- 高光效果 -->
+    <path d="M0,-10 L10,-5 L0,0 L-10,-5 Z" 
+          fill="none" 
+          stroke="rgba(255,255,255,0.8)" 
+          stroke-width="0.5" 
+          opacity="0.7"/>
+    
+    <!-- 内部光晕 -->
+    <ellipse cx="0" cy="-2" rx="8" ry="6" 
+             fill="none" 
+             stroke="rgba(255,255,255,0.2)" 
+             stroke-width="0.5" 
+             opacity="0.6"/>
+  </g>
+</svg>
